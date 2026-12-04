@@ -3,8 +3,8 @@ using Inventario.Api.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
 using System.Text;
+using Microsoft.IdentityModel.JsonWebTokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,8 +23,11 @@ var jwt = builder.Configuration.GetSection("Jwt").Get<JwtOptions>()
 if (Encoding.UTF8.GetByteCount(jwt.Key) < 32)
     throw new InvalidOperationException("Jwt:Key debe tener al menos 32 bytes.");
 
-
+#region Services
 builder.Services.AddSingleton<TokenService>();
+builder.Services.AddScoped<RefreshTokenService>();
+#endregion
+
 
 
 builder.Services
